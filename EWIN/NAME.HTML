@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biography</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4efe7;
+            --panel: rgba(255, 255, 255, 0.78);
+            --text: #1e1b18;
+            --muted: #655b52;
+            --accent: #8b5e34;
+            --accent-2: #2f5d62;
+            --border: rgba(30, 27, 24, 0.1);
+            --shadow: 0 24px 60px rgba(40, 27, 14, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top, rgba(139, 94, 52, 0.16), transparent 32%),
+                radial-gradient(circle at right bottom, rgba(47, 93, 98, 0.14), transparent 28%),
+                var(--bg);
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+        .shell {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            display: grid;
+            gap: 22px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 22px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.64);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: grid;
+            gap: 4px;
+        }
+
+        .brand strong {
+            font-size: 1.05rem;
+            letter-spacing: 0.04em;
+        }
+
+        .brand span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(30, 27, 24, 0.1);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .nav a:hover {
+            border-color: rgba(47, 93, 98, 0.3);
+            color: var(--accent-2);
+        }
+
+        .card {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 28px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+        }
+
+        .portrait {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35));
+            border: 1px solid var(--border);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 1px solid rgba(30, 27, 24, 0.12);
+        }
+
+        .caption {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .content {
+            padding: 6px 4px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 5vw, 4.6rem);
+            line-height: 0.95;
+        }
+
+        .lede {
+            margin: 18px 0 0;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            max-width: 62ch;
+            color: var(--muted);
+        }
+
+        .section {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .section p {
+            margin: 0;
+            line-height: 1.75;
+            color: var(--text);
+        }
+
+        .facts {
+            margin: 18px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .facts li {
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(30, 27, 24, 0.08);
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .panel {
+            padding: 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(30, 27, 24, 0.08);
+        }
+
+        .panel h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            color: var(--accent);
+        }
+
+        .panel p {
+            margin: 0;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .highlight {
+            color: var(--accent-2);
+            font-weight: 700;
+        }
+
+        .section-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--accent-2);
+            text-decoration: none;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+            padding: 6px 0 10px;
+        }
+
+        @media (max-width: 780px) {
+            .page {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 16px;
+            }
+
+            .card {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>           
+    <main class="page">
+        <div class="shell">
+            <header class="topbar">
+                <div class="brand">
+                    <strong id="brandName">Biography</strong>
+                    <span id="brandTag">Auto-filled profile landing page</span>
+                </div>
+                <nav class="nav" aria-label="Section navigation">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#details">Details</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </header>
+
+            <section class="card" id="home" aria-label="Biography landing page">
+            <div class="portrait">
+                <img src="EWIN.jpg" alt="Portrait for the biography page">
+                <p class="caption">A simple biography page built around your photo.</p>
+            </div>
+
+            <div class="content">
+                <p class="eyebrow">Biography</p>
+                <h1><span id="heroName">About Me</span></h1>
+                <p class="lede">
+                    Hello, I am <span class="highlight" id="profileNameLine"></span> and I am <span class="highlight" id="profileAgeLine"></span> years old.
+                    This page gives a clean, personal space to introduce yourself and share a short story in a more polished way.
+                </p>
+
+                <div class="section">
+                    <h2>Introduction</h2>
+                    <p>
+                        I enjoy keeping things simple, direct, and meaningful. This multi-section landing page keeps your details in one place and fills them automatically.
+                    </p>
+                    <a class="section-link" href="#details">See my details</a>
+                </div>
+
+                <div class="section">
+                    <h2>Quick Facts</h2>
+                    <ul class="facts">
+                        <li>Hometown: <span id="factTown"></span></li>
+                        <li>Age: <span id="factAge"></span></li>
+                        <li>Style: Clean and personal</li>
+                    </ul>
+                </div>
+            </div>
+            </section>
+
+            <section class="card" id="about" aria-label="About landing section">
+                <div class="content">
+                    <p class="eyebrow">Landing page two</p>
+                    <h1>About <span id="aboutName"></span></h1>
+                    <p class="lede">
+                        This section repeats the profile data automatically so the page stays consistent.
+                        It works like a second landing panel without needing a separate file.
+                    </p>
+
+                    <div class="grid">
+                        <div class="panel">
+                            <h3>Name</h3>
+                            <p id="aboutNamePanel"></p>
+                        </div>
+                        <div class="panel">
+                            <h3>Age</h3>
+                            <p><span id="aboutAgePanel"></span> years old</p>
+                        </div>
+                        <div class="panel">
+                            <h3>Home</h3>
+                            <p id="aboutTownPanel"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="details" aria-label="Details landing section">
+                <div class="portrait">
+                    <img src="EWIN.jpg" alt="Profile photo repeated in the details section">
+                    <p class="caption">Details section with the same profile photo.</p>
+                </div>
+
+                <div class="content">
+                    <p class="eyebrow">Landing page three</p>
+                    <h1>Profile Details</h1>
+                    <p class="lede">
+                        <span class="highlight" id="detailsName"></span> is <span class="highlight" id="detailsAge"></span> years old and comes from
+                        <span class="highlight" id="detailsTown"></span>.
+                    </p>
+
+                    <div class="section">
+                        <h2>Auto-filled fields</h2>
+                        <ul class="facts">
+                            <li>Name: <span id="detailNameField"></span></li>
+                            <li>Age: <span id="detailAgeField"></span></li>
+                            <li>Place: <span id="detailTownField"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="contact" aria-label="Contact landing section">
+                <div class="content">
+                    <p class="eyebrow">Landing page four</p>
+                    <h1>Connect</h1>
+                    <p class="lede">
+                        Use this final section as a contact or closing area for your biography landing page.
+                        The name field below is also auto-filled from the same profile data.
+                    </p>
+
+                    <div class="section">
+                        <h2>Closing note</h2>
+                        <p>
+                            Thanks for visiting the biography page of <span class="highlight" id="closingName"></span>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <p class="footer">Built for <span id="footerName"></span>, age <span id="footerAge"></span>.</p>
+        </div>
+    </main>
+    <script>
+        const profile = {
+            name: "Ewin",
+            age: 17,
+            town: "Palayapettai"
+        };
+
+        const setText = (id, value) => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value;
+            }
+        };
+
+        setText("brandName", `${profile.name}'s Biography`);
+        setText("brandTag", `Auto-filled profile landing page for ${profile.name}`);
+        setText("heroName", `About ${profile.name}`);
+        setText("profileNameLine", profile.name);
+        setText("profileAgeLine", profile.age);
+        setText("factTown", profile.town);
+        setText("factAge", profile.age);
+        setText("aboutName", profile.name);
+        setText("aboutNamePanel", profile.name);
+        setText("aboutAgePanel", profile.age);
+        setText("aboutTownPanel", profile.town);
+        setText("detailsName", profile.name);
+        setText("detailsAge", profile.age);
+        setText("detailsTown", profile.town);
+        setText("detailNameField", profile.name);
+        setText("detailAgeField", profile.age);
+        setText("detailTownField", profile.town);
+        setText("closingName", profile.name);
+        setText("footerName", profile.name);
+        setText("footerAge", profile.age);
+    </script>
+</body>
+</html>
